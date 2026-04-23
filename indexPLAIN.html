@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segurísimos - Gestión de Pólizas</title>
+</head>
+
+<body>
+
+  <section id="Empresa_vista">
+    <h2>Gestión de Seguros</h2>
+    <button id="Empresa_btNuevoVehiculo">Agregar Póliza Vehículo</button>
+    <button id="Empresa_onNuevaVida">Agregar Póliza Vida</button>
+    <hr>
+    <div>
+      Promedio de Monto Pagado: <span id="Empresa_lblPromedioMontoPagado">0</span>
+    </div>
+  </section>
+
+  <section id="Vehiculo_vista" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 350px;">
+    <h5>Procesar Póliza de Vehículo</h5>
+    <div>
+      <label>Nro Póliza:
+        <input type="number" id="Vehiculo_inNumeroPoliza" placeholder="Ej: 123">
+      </label>
+    </div>
+    <div>
+      <label>Monto a Asegurar:
+        <input type="number" id="Vehiculo_inMontoAsegurar" placeholder="Ej: 5000">
+      </label>
+    </div>
+    <div>
+      <label>% Cobertura:
+        <input type="number" id="Vehiculo_inPorcentajeCobertura" placeholder="Ej: 80">
+      </label>
+    </div>
+    <div>
+      <label>Año del Vehículo:
+        <input type="number" id="Vehiculo_inAñoVehiculo" placeholder="Ej: 2010">
+      </label>
+    </div>
+    <hr>
+    <div>Monto a Pagar: <span id="Vehiculo_lblMontoPagar">0</span></div>
+    <div>Monto Cobertura: <span id="Vehiculo_lblMontoCobertura">0</span></div>
+    <br>
+    <button id="Vehiculo_btnCancelar">Cancelar</button>
+    <button id="Vehiculo_btnAceptar">Aceptar</button>
+  </section>
+
+  <section id="Vida_vista" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 350px;">
+    <h5>Procesar Póliza de Vida</h5>
+    <div>
+      <label>Nro Póliza:
+        <input type="number" id="Vida_inNumeroPoliza" placeholder="Ej: 456">
+      </label>
+    </div>
+    <div>
+      <label>Monto a Asegurar:
+        <input type="number" id="Vida_inMontoAsegurar" placeholder="Ej: 10000">
+      </label>
+    </div>
+    <div>
+      <label>% Cobertura:
+        <input type="number" id="Vida_inPorcentajeCobertura" placeholder="Ej: 75">
+      </label>
+    </div>
+    <div>
+      <label>Edad Asegurado:
+        <input type="number" id="Vida_inEdadAsegurado" placeholder="Ej: 25">
+      </label>
+    </div>
+    <hr>
+    <div>Monto a Pagar: <span id="Vida_lblMontoPagar">0</span></div>
+    <div>Monto Cobertura: <span id="Vida_lblMontoCobertura">0</span></div>
+    <br>
+    <button id="Vida_btnCancelar">Cancelar</button>
+    <button id="Vida_btnAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import Cl_cEmpresa from "./dist/controllers/Cl_cEmpresa.js";
+    import Cl_cPolizaVida from "./dist/controllers/Cl_cPolizaVida.js";
+    import Cl_cPolizaVehiculo from "./dist/controllers/Cl_cPolizaVehiculo.js";
+
+    import Cl_vEmpresa from "./dist/views/Cl_vEmpresa.js";
+    import Cl_vPolizaVida from "./dist/views/Cl_vPolizaVida.js";
+    import Cl_vPolizaVehiculo from "./dist/views/Cl_vPolizaVehiculo.js";
+
+    const vistaEmpresa = new Cl_vEmpresa();
+    const vistaPolizaVida = new Cl_vPolizaVida();
+    const vistaPolizaVehiculo = new Cl_vPolizaVehiculo();
+
+    const controladorPolizaVida = new Cl_cPolizaVida(vistaPolizaVida);
+    const controladorPolizaVehiculo = new Cl_cPolizaVehiculo(vistaPolizaVehiculo);
+    
+    new Cl_cEmpresa(vistaEmpresa, controladorPolizaVida, controladorPolizaVehiculo);
+  </script>
+</body>
+
+</html>
